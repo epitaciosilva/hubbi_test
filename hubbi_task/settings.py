@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -80,6 +81,13 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'hubbi_task.wsgi.application'
 
+REDIS_URL = os.environ.get("REDIS_URL", "redis://localhost:6379/0")
+BROKER_URL = REDIS_URL
+
+CELERY_CACHE_BACKEND = "django-cache"
+CELERY_TIMEZONE = "America/Fortaleza"
+CELERY_TASK_TRACK_STARTED = True
+CELERY_TASK_TIME_LIMIT = 60 * 60
 
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
