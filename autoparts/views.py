@@ -1,17 +1,18 @@
 import json
 
 import redis
-from drf_spectacular.types import OpenApiTypes
-from drf_spectacular.utils import OpenApiExample, OpenApiParameter, extend_schema
+from drf_spectacular.utils import extend_schema
 
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
 from django.conf import settings
 
 from .filters import AutoPartFilter
 from .models import AutoPart
+from .permission import AutoPartPermission
 from .serializers import AutoPartSerializer
 from .tasks import task_import_autoparts_csv
 
@@ -20,6 +21,7 @@ class AutoPartViewSet(viewsets.ModelViewSet):
     queryset = AutoPart.objects.all()
     serializer_class = AutoPartSerializer
     filter_class = AutoPartFilter
+    permission_classes = [AutoPartPermission]
 
     @extend_schema(
         request={
