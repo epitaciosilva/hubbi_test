@@ -11,7 +11,7 @@ app = Celery("Hubbi")
 app.config_from_object("django.conf:settings", namespace="CELERY")
 app.conf.broker_url = settings.REDIS_URL
 
-RESTOCK_AUTOPARTS = "autoparts.tasks.restock_autoparts"
+RESTOCK_AUTOPARTS = "autoparts.tasks.task_restock_autoparts"
 
 app.autodiscover_tasks()
 

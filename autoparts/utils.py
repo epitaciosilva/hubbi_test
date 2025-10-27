@@ -1,11 +1,16 @@
 import csv
+import io
 
 from .models import AutoPart
 
 
 def import_autoparts_csv(sheet):
     errors = []
+    sheet = io.StringIO(sheet)
     parts = csv.reader(sheet)
+
+    # Cut Header of CSV File
+    next(parts)
 
     for part in parts:
         try:
