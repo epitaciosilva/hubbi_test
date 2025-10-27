@@ -11,8 +11,8 @@ from .utils import import_autoparts_csv
 @shared_task(acks_late=True)
 def task_restock_autoparts():
     """
-        - Todas as peças devem ter a quantidade ajustada para um mínimo de 10
-        unidades caso estejam abaixo desse valor.
+    - Todas as peças devem ter a quantidade ajustada para um mínimo de 10
+    unidades caso estejam abaixo desse valor.
     """
     AutoPart.objects.filter(quantity__lt=10).update(quantity=10)
 
@@ -20,7 +20,7 @@ def task_restock_autoparts():
 @shared_task(acks_late=True)
 def task_import_autoparts_csv(sheet):
     """
-        - O CSV deve conter os dados na seguinte ordem: Nome, Descrição, Preço, Quantidade
+    - O CSV deve conter os dados na seguinte ordem: Nome, Descrição, Preço, Quantidade
     """
     task_id = task_import_autoparts_csv.request.id
     redis_connection = None

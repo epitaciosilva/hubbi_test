@@ -18,7 +18,7 @@ app.autodiscover_tasks()
 app.conf.beat_schedule = {
     "restock-autopars": {
         "task": RESTOCK_AUTOPARTS,
-        # Executar uma vez ao dia, a meia noite. 
-        "schedule": crontab()
+        # Executar uma vez ao dia, a meia noite.
+        "schedule": crontab(),
     }
 }

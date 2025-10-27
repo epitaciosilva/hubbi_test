@@ -18,7 +18,7 @@ class AutoPartViewSet(viewsets.ModelViewSet):
     @action(detail=False, methods=['post'])
     def import_csv(self, request):
         """
-            -- This endpoint is asynchronous for import autoparts csv 
+        -- This endpoint is asynchronous for import autoparts csv
         """
         file = request.FILE.get('file')
 
@@ -35,14 +35,8 @@ class AutoPartViewSet(viewsets.ModelViewSet):
             redis_connection = redis.from_url(settings.BROKER_URL, decode_responses=True)
             redis_connection.hmset(f'task_{task.id}', {"status": 'running'})
 
-            return Response({
-                "details": "CSV import started!",
-                "task_id": task.id
-            })
+            return Response({"details": "CSV import started!", "task_id": task.id})
         except Exception as e:
-            return Response(
-                {"error": f"An error occurred: {str(e)}"},
-                status=status.HTTP_500_INTERNAL_SERVER_ERROR
-            )
+            return Response({"error": f"An error occurred: {str(e)}"}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
         finally:
             redis_connection.close()
