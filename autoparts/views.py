@@ -1,12 +1,14 @@
 import json
 
 import redis
-from django.conf import settings
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiExample, OpenApiParameter, extend_schema
+
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
+
+from django.conf import settings
 
 from .filters import AutoPartFilter
 from .models import AutoPart

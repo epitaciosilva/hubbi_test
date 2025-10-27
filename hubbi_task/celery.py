@@ -2,6 +2,7 @@ import os
 
 from celery import Celery
 from celery.schedules import crontab
+
 from django.conf import settings
 
 # set the default Django settings module for the 'celery' program.
