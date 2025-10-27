@@ -20,3 +20,6 @@ redis = { version = "~3.5.3", python = ">=3.10" }
 celery = { version = "5.3.6", python = ">=3.10" }
 psycopg2-binary = "*"
 markdown = "*"
+black = "*"
+drf-spectacular = "*"
+drf-spectacular-sidecar = "*"

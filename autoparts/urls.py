@@ -1,11 +1,13 @@
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
+from rest_framework_swagger.views import get_swagger_view
 
-from autoparts.views import AutoPartViewSet
+from autoparts.views import AutoPartViewSet, TaskViewSet
 
 router = DefaultRouter()
 router.register(r'autoparts', AutoPartViewSet)
+router.register(r'task', TaskViewSet, basename='task')
 
-urlpatterns = [
-    path('', include(router.urls)),
-]
+schema_view = get_swagger_view(title='Teste')
+
+urlpatterns = [path('', include(router.urls))]
