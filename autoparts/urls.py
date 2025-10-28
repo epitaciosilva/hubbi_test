@@ -1,6 +1,8 @@
-from django.urls import include, path
-from rest_framework.routers import DefaultRouter
 from rest_framework_swagger.views import get_swagger_view
+
+from rest_framework.routers import DefaultRouter
+
+from django.urls import include, path
 
 from autoparts.views import AutoPartViewSet, TaskViewSet
 
